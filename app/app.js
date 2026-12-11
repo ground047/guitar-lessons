@@ -312,3 +312,6 @@ if(window.claude&&claude.use){
   }).catch(()=>setSync('Saved on this device'));
 }else setSync('Saved on this device');
 }
+
+// ---------- desktop app icon (designed in Paper) ----------
+if(window.claude&&claude.use){claude.use('desktop').then(d=>{if(d&&d.app&&d.app.dock)d.app.dock.setIcon(ICON).catch(()=>{})}).catch(()=>{})}
