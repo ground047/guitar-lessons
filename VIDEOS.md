@@ -1,19 +1,19 @@
 # Video library
 
-One video per week, watched once on day 1 of the week, before the session. On other days, play instead of watching.
+One video per step. Watch it when you start the step, then spend the time playing.
 
 **How to read this list**
 
 - **Video confirmed** means the page was checked and has a video lesson on that topic.
 - **Page found** means a lesson page on the topic exists, but the video itself was not checked.
 - **Search** is a YouTube search link for when a pick does not click with you. YouTube itself could not be opened from where this list was built, so these are searches, not specific videos.
-- **Keepers** at the bottom is for videos you find that work for you. Tell Claude about them and they get added to the right week.
+- **Keepers** at the bottom is for videos you find that work for you. Tell Claude about them and they get added to the right step.
 
 Where a pick is paid, the cost is noted. Everything else is free to watch.
 
 ## Fretboard map (the daily Map slot)
 
-| Weeks | Topic | Pick | Status | Search |
+| Steps | Topic | Pick | Status | Search |
 | --- | --- | --- | --- | --- |
 | 1-2 | Note names on E and A strings | JustinGuitar, "Finding Notes On The Guitar Neck Using Octaves" (IM-116). Lesson thread: [Using Octaves To Find Notes](https://community.justinguitar.com/t/using-octaves-to-find-notes/2583) | Page found | [search](https://www.youtube.com/results?search_query=justinguitar+finding+notes+on+the+guitar+neck+using+octaves) |
 | 3-4 | Octave shapes | [Andy Guitar, Learn the entire fretboard with just 4 octave shapes](https://www.andyguitar.co.uk/videos/lean-enire-fretboard-with-just-4-octave-shapes) (membership, free trial) | Video confirmed | [search](https://www.youtube.com/results?search_query=guitar+octave+shapes+learn+fretboard+notes) |
@@ -21,7 +21,7 @@ Where a pick is paid, the cost is noted. Everything else is free to watch.
 
 ## Phase 1: triads on the top three strings
 
-| Week | Topic | Pick | Status | Search |
+| Step | Topic | Pick | Status | Search |
 | --- | --- | --- | --- | --- |
 | 1 | What a triad is, first shapes | [JustinGuitar, Introduction to Triads](https://justinguitar.com/guitar-lessons/first-triads-4b-005) (12 min) | Video confirmed | [search](https://www.youtube.com/results?search_query=triads+top+three+strings+guitar+lesson) |
 | 2 | All three shapes up the neck | [JustinGuitar, Triad Chords 1 of 3](https://justinguitar.com/guitar-lessons/triad-chords-1-3-ch-008) | Page found | [search](https://www.youtube.com/results?search_query=major+triad+inversions+G+B+E+strings+guitar) |
@@ -32,7 +32,7 @@ Where a pick is paid, the cost is noted. Everything else is free to watch.
 
 ## Phase 2: chords anywhere, double stops, worship voicings
 
-| Week | Topic | Pick | Status | Search |
+| Step | Topic | Pick | Status | Search |
 | --- | --- | --- | --- | --- |
 | 7-8 | Triads on D, G, B strings | Search pick | | [search](https://www.youtube.com/results?search_query=triads+D+G+B+strings+guitar+lesson) |
 | 9 | Sus2 and sus4 | [JustinGuitar, Beginner Sus Chords](https://justinguitar.com/guitar-lessons/beginner-sus-chords-bg-1102), then [A Shape Barre Chords: Sus2](https://justinguitar.com/guitar-lessons/a-shape-barre-chords-sus2-ash-005) | Page found | [search](https://www.youtube.com/results?search_query=sus2+sus4+triads+worship+electric+guitar) |
@@ -42,7 +42,7 @@ Where a pick is paid, the cost is noted. Everything else is free to watch.
 
 ## Phase 3: colour notes inside the boxes
 
-| Week | Topic | Pick | Status | Search |
+| Step | Topic | Pick | Status | Search |
 | --- | --- | --- | --- | --- |
 | 13 | The major 3rd in a minor box | [JustinGuitar, Using the Blues Hybrid Scale](https://justinguitar.com/guitar-lessons/using-the-blues-hybrid-scale-im-143) | Page found | [search](https://www.youtube.com/results?search_query=major+third+minor+pentatonic+blues+guitar+BB+King) |
 | 14 | Mixing major and minor pentatonic | [Blues Guitar Institute, Mix major and minor pentatonics like B.B. King](https://www.bluesguitarinstitute.com/mix-major-and-minor-pentatonics-like-bb-king) | Video confirmed | [search](https://www.youtube.com/results?search_query=mix+major+and+minor+pentatonic+blues+lesson) |
@@ -53,7 +53,7 @@ Where a pick is paid, the cost is noted. Everything else is free to watch.
 
 ## Phase 4: connecting, phrasing and triplet feel
 
-| Week | Topic | Pick | Status | Search |
+| Step | Topic | Pick | Status | Search |
 | --- | --- | --- | --- | --- |
 | 19 | Sliding between pentatonic boxes | Search pick | | [search](https://www.youtube.com/results?search_query=connect+pentatonic+boxes+slides+guitar+lesson) |
 | 20 | The B.B. King box | Search pick. Written backup with audio: [Premier Guitar, Deep Blues: the B.B. King box](https://www.premierguitar.com/articles/21479-deep-blues-the-bb-king-box) | | [search](https://www.youtube.com/results?search_query=BB+King+box+guitar+lesson) |
@@ -76,8 +76,8 @@ Where a pick is paid, the cost is noted. Everything else is free to watch.
 
 ## Keepers
 
-Videos Doug found useful. Add the week, the link and one line on why.
+Videos Doug found useful. Add the step, the link and one line on why.
 
-| Week | Video | Why it worked |
+| Step | Video | Why it worked |
 | --- | --- | --- |
 | | | |
