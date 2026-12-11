@@ -204,6 +204,43 @@ h1.t{font-size:40px;line-height:44px}.rhead h1{font-size:38px;line-height:42px}.
 .next{padding:20px}.next h2{font-size:26px;line-height:32px}.learn{padding:24px}.thumb{height:180px}.nav{gap:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* hover + press states */
+.parts button,.pill,.cta,.chip,.key,.b,.shape,.vc,.cc,.ghost,.done-b,.tabs a,.nav a,.who button,.st,.watch,.cp,.bx,.crumb a,.tick{transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s,transform .12s}
+@media (hover:hover){
+.parts button:hover{background:#FFFFFF24;box-shadow:inset 0 0 0 1px #FFFFFF40}
+.parts button:hover .tick:not(.on){border-color:var(--or2)}
+.pill:hover{background:#FFFFFF17;border-color:#FFFFFF4D;color:#fff}
+.pill:hover i{border-color:var(--or2)}
+.pill.on:hover{background:#FF6A2B40;border-color:var(--or)}
+.cta:hover,.done-b:hover{background:#FF7E45;box-shadow:0 10px 40px #FF6A2BA6}
+.done-b.is:hover{background:#2DD4A03D;box-shadow:none}
+.chip:hover{background:#FFFFFF1A;border-color:#FFFFFF40;color:#fff}
+.chip.on:hover{background:#fff}
+.chip.blue.on:hover{background:#4C8DFF47}
+.key:hover{background:#FFFFFF1A;border-color:#FF6A2B80;color:#fff}
+.key.on:hover{background:#FF7E45}
+.b:hover{background:#FFFFFF14;border-color:#FFFFFF59;color:#fff}
+.b.pri:hover{background:#FF7E45;border-color:#FF7E45;color:#07060D;box-shadow:0 0 20px #FF6A2B80}
+.ghost:hover{background:#FFFFFF12;border-color:#FFFFFF59;color:#fff}
+.shape:hover{background:#FFFFFF14;border-color:#FF6A2B80}
+.shape.on:hover{box-shadow:0 0 40px #FF6A2B66}
+.vc:hover,.cc:hover{background:#FFFFFF12;border-color:#FF6A2B80}
+.watch:hover{border-color:#FF6A2B80;background:#FFFFFF12}
+.watch:hover .play{transform:scale(1.08);box-shadow:0 0 56px #FF6A2BCC}
+.tabs a:hover{background:#FFFFFF17;border-color:#FFFFFF4D;color:#fff}
+.tabs a.on:hover{background:#FF7E45;color:#07060D}
+.nav a:hover{color:#fff;border-color:#FF6A2B66}
+.nav a.on:hover{border-color:var(--or)}
+.who button:not(.on):hover{background:#FFFFFF14}
+.st:hover{background:#FFFFFF0F;color:var(--wh)}
+.st.cur:hover{background:#FF6A2B33}
+.cp:hover{color:var(--wh)}
+.bx:hover{filter:brightness(1.35)}
+.crumb a:hover{color:#fff}
+}
+.parts button:active,.pill:active,.cta:active,.chip:active,.key:active,.b:active,.ghost:active,.done-b:active,.tabs a:active,.who button:active,.shape:active,.vc:active,.cc:active{transform:scale(.97)}
+.play{transition:transform .15s,box-shadow .15s}
+
 </style></head><body>
 <div class="wrap" id="app"><p style="font-family:system-ui;color:#CFC9EA">Loading Rootlight…</p></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
