@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rootlight</title>
+<meta name="claude:search" content="Rootlight is a guitar practice app with an interactive fretboard you can tap to hear notes and chords. It has a 24-step lesson plan with progress for two players, chord finder, every-note map, chord chart, triad shapes, pentatonic boxes and a CAGED map. Dark stage-lights look with an orange root, blue 3rd and white 5th.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060D;--or:#FF6A2B;--or2:#FF8A4C;--bl:#4C8DFF;--wh:#F3F0FF;--pu:#B58CFF;--tl:#2DD4A0;--m1:#CFC9EA;--m2:#B9B3DA;--m3:#8F88B5;--m4:#5B5580;
+--ui:"Inter",system-ui,sans-serif;--disp:"Unbounded",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:#07060D;color:var(--wh);font:16px/1.55 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh;
+background-image:radial-gradient(ellipse 70% 50% at 50% 38%,#FF6A2B26 0%,#0000 70%),radial-gradient(ellipse 50% 40% at 100% 0%,#4C6EF526 0%,#0000 70%);background-attachment:fixed}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:40px 56px 56px}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;line-height:16px;text-transform:uppercase}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top .l{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font:700 19px/24px var(--disp);text-decoration:none}
+.nav{display:flex;gap:28px}
+.nav a{font:600 15px/18px var(--ui);color:var(--m2);text-decoration:none;padding:12px 0 6px;border-bottom:2px solid transparent}
+.nav a.on{color:#fff;border-color:var(--or)}
+.who{display:flex;gap:4px;padding:4px;border-radius:999px;background:#FFFFFF0D;border:1px solid #FFFFFF1F}
+.who button{display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;border-radius:999px;font:600 14px/18px var(--ui);color:#E9E5FF}
+.who .av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px/16px var(--disp)}
+.who .doug .av{background:#12060A;color:var(--or2)}
+.who .abel .av{background:var(--bl);color:#050A1F}
+.who .doug.on{background:var(--or);color:#12060A;font-weight:700}
+.who .abel.on{background:var(--bl);color:#050A1F;font-weight:700}
+.who .abel.on .av{background:#050A1F;color:var(--bl)}
+.sync{font:12px/16px var(--mono);color:var(--m3);letter-spacing:.06em}
+
+/* home */
+.hero{display:flex;gap:40px;justify-content:space-between;align-items:flex-end;padding-top:40px;flex-wrap:wrap}
+.hero .big{font:900 120px/110px var(--disp);letter-spacing:-.05em;color:#fff}
+.hero .big span{color:#5C5680;font-size:56px;font-weight:500;letter-spacing:-.02em}
+.hero .lede{color:var(--m1);font-size:17px;line-height:25px;max-width:520px;margin:0}
+.next{width:560px;max-width:100%;display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:26px;border:1px solid var(--or);
+background:linear-gradient(160deg,#FF6A2B42,#FF6A2B0A);box-shadow:0 0 50px #FF6A2B38}
+.next .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.next h2{margin:0;font:700 34px/40px var(--disp);color:#fff}
+.next p{margin:0;font-size:15px;line-height:22px}
+.parts{display:flex;gap:8px}
+.parts button{flex:1;display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:#FFFFFF14;font:600 14px/18px var(--ui);color:#fff;min-height:46px}
+.tick{width:22px;height:22px;border-radius:50%;border:2px solid #FFFFFF66;flex:none;display:flex;align-items:center;justify-content:center}
+.tick.on{background:var(--or);border:0}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:999px;background:var(--or);box-shadow:0 10px 30px #FF6A2B73;color:#12060A;font:700 15px/18px var(--ui);text-decoration:none}
+.road{display:flex;flex-direction:column;gap:20px;padding:56px 0 24px}
+.road .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+h3.sec{margin:0;font:700 28px/34px var(--disp);color:var(--wh)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ph{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:#FFFFFF08;border:1px solid #FFFFFF1A}
+.ph.here{background:#FF6A2B0F;border-color:#FF6A2B73}
+.ph .t{font:600 15px/18px var(--ui);color:var(--wh);padding-bottom:10px}
+.st{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--m3);font-size:14px;line-height:18px;min-height:44px}
+.st:hover{background:#FFFFFF0A}
+.st .num{width:28px;height:28px;border-radius:8px;background:#FFFFFF0F;display:flex;align-items:center;justify-content:center;font:700 12px/16px var(--mono);color:var(--m2);flex:none}
+.here .st{color:var(--m1)}
+.st.cur{background:#FF6A2B1F;color:var(--wh);font-weight:600}
+.st.cur .num{background:var(--or);color:#07060D}
+.st.done .num{background:#2DD4A033;color:var(--tl)}
+.st.done{color:var(--m1)}
+.cp{text-decoration:none;display:flex;align-items:center;gap:10px;padding:12px 10px 0;margin-top:4px;border-top:1px dashed #FFFFFF1F;font:11px/14px var(--mono);letter-spacing:.1em;color:var(--m3)}
+.cp i{width:10px;height:10px;border-radius:5px;border:2px solid #5B5580}
+.here .cp i{border-color:var(--bl)}
+
+/* lesson */
+.lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:56px 0 32px;flex-wrap:wrap}
+.crumb{display:flex;gap:10px;align-items:center}
+.crumb a{color:var(--m3);text-decoration:none}
+h1.t{margin:0;font:800 64px/68px var(--disp);letter-spacing:-.02em;color:#fff}
+.sub{color:var(--m1);font-size:17px;line-height:26px;max-width:620px;margin:0}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#FFFFFF0D;border:1px solid #FFFFFF1F;font:600 14px/18px var(--ui);color:var(--m1);min-height:44px}
+.pill i{width:16px;height:16px;border-radius:8px;border:2px solid var(--m3)}
+.pill.on{background:#FF6A2B29;border-color:#FF6A2B80;color:#fff}
+.pill.on i{background:var(--or);border:0}
+.lw{display:flex;gap:24px;padding-bottom:24px}
+.card{background:#FFFFFF0D;border:1px solid #FFFFFF1F;border-radius:24px}
+.learn{flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center;padding:36px}
+.learn h2{margin:0;font:700 24px/30px var(--disp)}
+.learn p{margin:0;color:var(--m1);font-size:16px;line-height:26px}
+.learn b.lr{color:var(--or)}.learn b.lb{color:var(--bl)}.learn b.lw5{color:#fff}
+.watch{width:520px;flex:none;display:flex;flex-direction:column;gap:16px;padding:20px;text-decoration:none}
+.thumb{height:270px;border-radius:16px;position:relative;display:flex;align-items:center;justify-content:center;background:#120F1F;
+background-image:radial-gradient(circle at 30% 40%,#FF6A2B73 0%,#FF6A2B00 60%),radial-gradient(circle at 80% 70%,#4C8DFF66 0%,#4C8DFF00 55%)}
+.play{width:72px;height:72px;border-radius:36px;background:var(--or);box-shadow:0 0 40px #FF6A2B99;display:flex;align-items:center;justify-content:center}
+.dur{position:absolute;right:14px;bottom:14px;padding:4px 8px;border-radius:6px;background:#07060DCC;font:12px/16px var(--mono);text-transform:uppercase}
+.watch .tt{font:600 18px/24px var(--ui);color:var(--wh)}
+.watch .ds{font-size:14px;line-height:20px;color:var(--m2)}
+.mapslot{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;border-top:1px solid #FFFFFF14;font-size:14px;line-height:20px;color:var(--m1)}
+.try{padding-top:24px}
+.tryhd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:20px}
+.tryhd h2{margin:6px 0 0;font:700 24px/30px var(--disp)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.b{padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid #FFFFFF29;font:600 13px/16px var(--ui);color:var(--m1);display:inline-flex;align-items:center;text-decoration:none}
+.b.pri{background:var(--or);border-color:var(--or);color:#07060D}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:10px 16px;min-height:42px;border-radius:12px;background:#FFFFFF0D;border:1px solid #FFFFFF1A;font:600 14px/18px var(--ui);color:var(--m1)}
+.chip.on{background:var(--wh);color:#07060D;border-color:var(--wh)}
+.chip.blue.on{background:#4C8DFF2E;color:#fff;border-color:#4C8DFF99}
+.key{width:44px;height:42px;border-radius:12px;background:#FFFFFF0D;border:1px solid #FFFFFF1A;font:700 14px/1 var(--mono);color:var(--m1);display:flex;align-items:center;justify-content:center}
+.key.on{background:var(--or);color:#07060D;border-color:var(--or);box-shadow:0 0 20px #FF6A2B99}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:16px 24px;flex-wrap:wrap;padding-bottom:20px}
+.shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding-top:16px}
+.shape{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:18px;background:#FFFFFF0D;border:1px solid #FFFFFF1F;text-align:left}
+.shape .r1{display:flex;justify-content:space-between;font:12px/16px var(--mono);color:var(--m3)}
+.shape .r1 b{font:700 12px/16px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--or2)}
+.shape .fr{font:700 30px/36px var(--disp);color:#fff;padding-top:8px}
+.shape .d{font-size:14px;line-height:18px;color:var(--m1)}
+.shape .d:first-of-type{padding-top:8px}
+.shape.on{border-color:var(--or);background:linear-gradient(160deg,#FF6A2B3D,#FF6A2B0D);box-shadow:0 0 30px #FF6A2B40}
+.shape.on .r1{color:#FFB38A}.shape.on .d{color:var(--wh)}
+.prac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:48px}
+.prac .card{display:flex;flex-direction:column;gap:10px;padding:28px}
+.prac p{margin:0;font-size:16px;line-height:25px;color:var(--wh)}
+.prac small{font:14px/18px var(--mono);color:var(--m2)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:56px;flex-wrap:wrap}
+.foot p{margin:0;max-width:520px;color:var(--m2);font-size:14px;line-height:22px}
+.ghost{padding:14px 22px;border-radius:999px;border:1px solid #FFFFFF29;font:600 15px/18px var(--ui);color:var(--m1);text-decoration:none;display:inline-flex}
+.done-b{padding:14px 26px;border-radius:999px;background:var(--or);box-shadow:0 0 32px #FF6A2B73;font:700 15px/18px var(--ui);color:#07060D}
+.done-b.is{background:#2DD4A026;color:var(--tl);box-shadow:none;border:1px solid #2DD4A080}
+
+/* neck */
+.neck{padding:20px 24px 12px;border-radius:24px;background:linear-gradient(180deg,#120F22,#0B0916);border:1px solid #FFFFFF14;box-shadow:0 30px 80px #00000080;overflow-x:auto}
+.neck-in{display:flex;flex-direction:column;width:max-content}
+.str{position:relative;display:flex;align-items:center}
+.str .ln{position:absolute;left:30px;right:0;top:23px;background:linear-gradient(90deg,#8E88B0,#E7E3FF 40%,#8E88B0);opacity:.8;pointer-events:none}
+.str .nm{width:30px;flex:none;font:700 13px/1 var(--mono);color:#9A94C2}
+.str .nm.hi{color:var(--or2)}
+.cell{position:relative;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border-right:2px solid #BEB8E659;cursor:pointer}
+.cell.f0{border-right:5px solid #D9D4F0}
+.cell:hover::after{content:"";position:absolute;inset:8px 6px;border-radius:10px;background:#FFFFFF0F;pointer-events:none}
+.cell.z{background:#FF6A2B14}
+.inl{position:absolute;left:50%;bottom:-6px;width:12px;height:12px;transform:translateX(-50%);border-radius:50%;background:#A096FF47;box-shadow:0 0 10px #A096FF66;pointer-events:none}
+.fn{display:flex;align-items:center;height:30px}
+.fn div{flex:none;text-align:center;font:700 12px/1 var(--mono);color:#8A84B0}
+.fn div.big{color:#E9E5FF}
+.mk{position:relative;z-index:1;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--mono);pointer-events:none;transition:transform .12s}
+.mk.R{background:var(--or);color:#12060A;border-radius:10px;box-shadow:0 0 22px #FF6A2BD9}
+.mk.T{background:var(--bl);color:#050A1F;border-radius:50%;box-shadow:0 0 18px #4C8DFFCC}
+.mk.F5{background:var(--wh);color:#12101F;border-radius:50%;box-shadow:0 0 16px #F3F0FF8C}
+.mk.S7{background:var(--pu);color:#14082A;border-radius:50%;box-shadow:0 0 18px #B58CFFB3}
+.mk.A{background:#FF6A2B1F;color:var(--or2);border:2px dashed var(--or);border-radius:10px}
+.mk.G{width:30px;height:30px;font-size:11px;background:#17142A;color:#D8D3F5;border:2px solid #BEB8E68C;border-radius:50%}
+.mk.C{background:var(--tl);color:#04140E;border-radius:50%;box-shadow:0 0 20px #2DD4A0CC}
+.mk.N{width:32px;height:32px;border-radius:16px;background:#1C1833;border:1.5px solid #E9E5FF8C;color:var(--wh);font-size:13px}
+.mk.n{width:auto;height:auto;padding:1px 4px;font-size:10px;color:#5E5884;background:#0E0C1A;border-radius:4px}
+.mk.q{width:28px;height:28px;border-radius:14px;background:#1C1833;border:1.5px dashed #E9E5FF55}
+.mk.dim{opacity:.2;box-shadow:none}
+.mk.flash{transform:scale(1.25)}
+.cell.lit .mk.n,.cell.lit .mk.q{display:none}
+.legend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 4px 28px}
+.lg{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--m1)}
+.lg span{display:flex;gap:8px;align-items:center}
+.lg i{width:14px;height:14px;border-radius:7px}
+.lg .note{color:var(--m3)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.2s;padding:10px 18px;border-radius:999px;background:#17142AF2;border:1px solid #FFFFFF26;font:600 14px/18px var(--ui);pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{font-family:var(--mono);color:var(--or2)}
+
+/* reference */
+.rhead{display:flex;flex-direction:column;gap:24px;padding:48px 0 28px}
+.rhead h1{margin:0;font:800 56px/60px var(--disp);letter-spacing:-.02em;color:#fff}
+.rhead p{margin:0;color:var(--m1);font-size:17px;line-height:26px;max-width:720px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs a{padding:9px 16px;min-height:40px;border-radius:999px;background:#FFFFFF0D;border:1px solid #FFFFFF1F;color:var(--m1);font:600 14px/20px var(--ui);text-decoration:none}
+.tabs a.on{background:var(--or);color:#07060D;border-color:var(--or)}
+.vhd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding-bottom:14px}
+.vhd h2{margin:0;font:700 24px/30px var(--disp)}
+.voic{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding-bottom:64px}
+.vc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 12px;border-radius:20px;background:#FFFFFF0A;border:1px solid #FFFFFF1A}
+.vc.on{background:#FF6A2B1A;border-color:#FF6A2BB3;box-shadow:0 0 30px #FF6A2B40}
+.vc .pos{font:11px/14px var(--mono);letter-spacing:.12em;color:var(--m3);text-transform:uppercase}
+.vc.on .pos{color:var(--or)}
+.vc .nm{font:700 16px/20px var(--disp);color:var(--wh)}
+.vc .ds{font-size:13px;color:var(--m2);text-align:center}
+.vc .fs{font:12px/16px var(--mono);color:var(--m1)}
+.cgroup{display:flex;flex-direction:column;gap:14px;padding-bottom:36px}
+.cgroup .h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.cgroup h2{margin:0;font:700 22px/28px var(--disp)}
+.cgroup .h span{font-size:15px;color:var(--m2)}
+.cards{display:flex;gap:16px;flex-wrap:wrap}
+.cc{width:148px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 16px;border-radius:20px;background:#FFFFFF0A;border:1px solid #FFFFFF1A}
+.cc:hover,.vc:hover{border-color:#FF6A2B80}
+.cc .nm{font:700 20px/24px var(--disp);color:var(--wh)}
+.cc .nm.sm{font-size:14px}
+.cc .fs{font:12px/16px var(--mono);color:var(--m2)}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:28px 0 64px}
+.tips .card{padding:24px;border-radius:20px;display:flex;flex-direction:column;gap:8px}
+.tips p{margin:0;font-size:15px;line-height:23px;color:#E4E0FA}
+.band{display:flex;height:30px;margin-bottom:6px;width:max-content}
+.band div{flex:none}
+.band .bx{border-radius:7px;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--mono);cursor:pointer;margin:0 1px}
+
+@media (max-width:1100px){.lw{flex-direction:column}.watch{width:auto}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.wrap{padding:20px 16px 40px}.hero .big{font-size:72px;line-height:72px}.hero .big span{font-size:36px}
+h1.t{font-size:40px;line-height:44px}.rhead h1{font-size:38px;line-height:42px}.phases,.prac,.tips{grid-template-columns:minmax(0,1fr)}
+.next{padding:20px}.next h2{font-size:26px;line-height:32px}.learn{padding:24px}.thumb{height:180px}.nav{gap:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style></head><body>
+<div class="wrap" id="app"><p style="font-family:system-ui;color:#CFC9EA">Loading Rootlight…</p></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Rootlight lesson data, from PLAN.md and VIDEOS.md (plan v2).
+const PHASES = [
+  {n:1, name:'Triads on the top strings', sub:'Chords on G, B and high E'},
+  {n:2, name:'Middle strings, worship parts', sub:'Double stops, sus and drones'},
+  {n:3, name:'Colour notes in the boxes', sub:'New sounds inside your boxes'},
+  {n:4, name:'Connecting and phrasing', sub:'Travel the neck, triplet feel'}
+];
+
+const MAPS = {
+  1:'Natural notes on the low E and A strings, frets 0-12. Pick a note, find it on both strings, say it out loud.',
+  3:'Octave shapes. From a root on the E or A string: two strings over, two frets up. Crossing onto the B string adds one fret.',
+  5:'One note on all six strings, in this order: C F Bb Eb Ab Db Gb B E A D G. Low to high and back.',
+  7:'Nearest triad. Draw a chord name, keep your hand where it is, and find that chord\'s triad on either string set within two frets.',
+  13:'Find the 3rd. Draw a chord, find its triad near your hand, then point to just the 3rd.',
+  19:'Two-string tour. Play A minor pentatonic on just two adjacent strings, from the lowest fret to fret 17 and back.'
+};
+function mapShort(n){return n<=2?'Natural notes on E and A':n<=4?'Octave shapes':n<=6?'One note, all six strings':n<=12?'Nearest triad':n<=18?'Find the 3rd':'Two-string tour'}
+function mapFor(n){
+  if(n<=2) return MAPS[1]; if(n<=4) return MAPS[3]; if(n<=6) return MAPS[5];
+  if(n<=12) return MAPS[7]; if(n<=18) return MAPS[13]; return MAPS[19];
+}
+
+const YT = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+// tool: what the "Try it" fretboard shows for the step
+const STEPS = [
+ {n:1, title:'Meet the triad', video:['JustinGuitar','Introduction to Triads','https://justinguitar.com/guitar-lessons/first-triads-4b-005','12 min'],
+  lede:'Three A major shapes on the G, B and high E strings, and where the root sits in each.', learnTitle:'Three notes, three shapes', mins:2,
+  learn:['A triad is just three notes: the <b class="lr">root</b>, the <b class="lb">3rd</b> and the <b class="lw5">5th</b>. Every major chord you\'ve played is built from those three notes, repeated across six strings.',
+   'On the G, B and high E strings each major chord has three shapes: same notes, different order. What changes is where the root sits: on the bottom, on top, or in the middle.',
+   'Find the root and you\'ve found the chord. Root on the bottom is the top of your A-shape barre. Root on top is the top of your E-shape barre. Root in the middle is the open D shape moved up.'],
+  drill:'The three A major shapes, up the neck and back. Name root, 3rd and 5th in each.', drillNote:'6-5-5 → 9-10-9 → 14-14-12',
+  play:'Strum each shape over an A drone or backing track.',
+  tool:{type:'triads', set:'top', chords:['A']}},
+ {n:2, title:'D and E up the neck', video:['JustinGuitar','Triad Chords 1 of 3','https://justinguitar.com/guitar-lessons/triad-chords-1-3-ch-008'],
+  learn:['Same three shapes, new roots. Move them to D and E and you have the I, IV and V of a blues in A.',
+   'You do not have to travel far. A at 6-5-5, D at 7-7-5 and E at 9-9-7 all sit between frets 4 and 9.'],
+  drill:'Same for D and E. Then A, D, E without leaving frets 4-9: 6-5-5, 7-7-5, 9-9-7.',
+  play:'12-bar blues in A using only those three shapes.',
+  tool:{type:'triads', set:'top', chords:['A','D','E'], zone:[4,9]}},
+ {n:3, title:'Minor triads', video:['JustinGuitar','Triad Chord Grips','https://justinguitar.com/guitar-lessons/triad-chord-grips-im-151'],
+  learn:['Minor is one fret away. Find the blue 3rd in any major shape and lower it one fret.',
+   'A minor on the top strings is 14-13-12, 5-5-5 and 9-10-8.'],
+  drill:'The three minor shapes for Am, Dm and Em.',
+  play:'Am to Dm to Em vamp, changing to the closest shape each time.',
+  tool:{type:'triads', set:'top', chords:['Am','Dm','Em']}},
+ {n:4, title:'Four chords, one zone', video:['JustinGuitar','A Shape Barre Chords: Triads','https://justinguitar.com/guitar-lessons/a-shape-barre-chords-triads-ash-007'],
+  learn:['G, D, Em and C all live between frets 5 and 9. Instead of jumping to a new barre, pick the nearest shape.',
+   'This is the move that makes a song feel like it lives in one place on the neck.'],
+  drill:'G, D, Em, C in one zone: 7-8-7, 7-7-5, 9-8-7, 9-8-8.',
+  play:'The same progression in a second zone, starting from G at 12-12-10.',
+  tool:{type:'triads', set:'top', chords:['G','D','Em','C'], zone:[5,9]}},
+ {n:5, title:'Arpeggiate the shapes', video:null, search:'arpeggiate triads guitar rhythm part',
+  learn:['Play the triad notes one at a time instead of strumming. Steady eighth notes turn a chord into a part.'],
+  drill:'Arpeggiate the step 4 shapes in steady eighth notes.',
+  play:'Play them over a song you know in G, in place of the open chords.',
+  tool:{type:'triads', set:'top', chords:['G','D','Em','C'], zone:[5,9]}},
+ {n:6, title:'Triads over a 12-bar', video:['JustinGuitar','Vintage Club #18: Triads in the Blues','https://justinguitar.com/guitar-lessons/vintage-club-18-triads-in-the-blues-cla-075','watch the first 15 min'],
+  learn:['The notes of the chord playing right now are the strongest notes to land on. Solo with only the A, D and E triad notes, then let your pentatonic licks back in and finish phrases on a triad note.'],
+  drill:'Over a 12-bar blues in A, solo with only the notes of the A, D and E triads.',
+  play:'Same, then let pentatonic licks back in and land each phrase on a triad note.',
+  tool:{type:'triads', set:'top', chords:['A','D','E']}},
+ {n:7, title:'Middle-string triads', video:null, search:'triads D G B strings guitar lesson',
+  learn:['Same three notes on the D, G and B strings. Warmer and fuller, and the root position shape is the top of the E-shape barre.'],
+  drill:'The three major shapes on D, G, B for A, then D and E.',
+  play:'12-bar blues in A on this string set.',
+  tool:{type:'triads', set:'mid', chords:['A','D','E']}},
+ {n:8, title:'Minor on the middle strings', video:null, search:'triads D G B strings guitar lesson',
+  learn:['Minor shapes on the middle strings, then G, D, Em and C in one zone. Switching between top and middle sets is what connects the neck.'],
+  drill:'Minor shapes, then G, D, Em, C in one zone on this string set.',
+  play:'Switch between top and middle string sets every four bars.',
+  tool:{type:'triads', set:'mid', chords:['G','D','Em','C','Am','Dm']}},
+ {n:9, title:'Sus moves', video:['JustinGuitar','Beginner Sus Chords','https://justinguitar.com/guitar-lessons/beginner-sus-chords-bg-1102'],
+  learn:['Move one note of a triad. The 3rd goes up to the 4th for sus4, or down to the 2nd for sus2. Worship parts lean on these moves.'],
+  drill:'From A at 9-10-9: sus4 is 9-10-10, sus2 is 9-10-7. From D at 7-7-5: sus4 is 7-8-5, sus2 is 7-5-5.',
+  play:'Hold each chord for a bar and move sus4, major, sus2, major.',
+  tool:{type:'grips', strings:'G-B-E', items:[
+    ['A',[[2,9],[1,10],[0,9]]],['Asus4',[[2,9],[1,10],[0,10]]],['Asus2',[[2,9],[1,10],[0,7]]],
+    ['D',[[2,7],[1,7],[0,5]]],['Dsus4',[[2,7],[1,8],[0,5]]],['Dsus2',[[2,7],[1,5],[0,5]]]], root:{A:9,D:2}}},
+ {n:10, title:'Double stops in 6ths', video:null, search:'hendrix style rhythm guitar double stops lesson',
+  learn:['Two notes, on the G and high E strings, walking up the A major scale. Same fret, or high E one fret lower. That is the Hendrix fill sound.'],
+  drill:'Double stops in 6ths on the G and high E strings, walked up the A major scale.',
+  play:'Fill the gaps between chords in a slow blues with 6ths.',
+  tool:{type:'grips', strings:'G and E', items:[[2,2],[4,4],[6,5],[7,7],[9,9],[11,10],[13,12],[14,14]].map((p,i)=>[String(i+1),[[2,p[0]],[0,p[1]]]]), key:'A'}},
+ {n:11, title:'Open-string drones in E', video:null, search:'worship electric guitar open string voicings key of E',
+  learn:['Fret two notes on the D and G strings and let the open B and high E ring. A big sound with almost no work, in the key of E.'],
+  drill:'Fret only the D and G strings: 2-1 (E), 7-6 (A), 9-8 (B), 11-9 (C#m).',
+  play:'Play E, B, C#m, A this way with slow, even strums.',
+  tool:{type:'grips', strings:'D-G-B-E', items:[
+    ['E',[[3,2],[2,1],[1,0],[0,0]]],['A',[[3,7],[2,6],[1,0],[0,0]]],['B',[[3,9],[2,8],[1,0],[0,0]]],['C#m',[[3,11],[2,9],[1,0],[0,0]]]], key:'E'}},
+ {n:12, title:'Your worship part', video:['Church Collective','Electric guitar swells in worship music','https://thechurchcollective.com/tutorial/electric-guitar-swells-in-worship-music/'],
+  learn:['In a band the acoustic and keys cover the full chord. The electric sits above them: two or three notes, high on the neck, held or picked slowly.'],
+  drill:'Take one worship song you already play and rebuild the part using only strings 1-4 above the 5th fret.',
+  play:'Play it along with the recording.',
+  tool:{type:'triads', set:'top', chords:['G','C','D','Em','E','A','B']}},
+ {n:13, title:'The major 3rd', video:['JustinGuitar','Using the Blues Hybrid Scale','https://justinguitar.com/guitar-lessons/using-the-blues-hybrid-scale-im-143'],
+  learn:['Add the major 3rd to your minor box. In A it is C#, G string fret 6. Slide or hammer into it from fret 5. This is the B.B. King note.'],
+  drill:'Take five licks you already play. Wherever one hits C on the G string, slide it up to C#.',
+  play:'Over a one-chord A7 track, end every phrase on C#.',
+  tool:{type:'scale', root:'A', scales:['hybrid','minor']}},
+ {n:14, title:'Major meets minor', video:['Blues Guitar Institute','Mix major and minor pentatonics like B.B. King','https://www.bluesguitarinstitute.com/mix-major-and-minor-pentatonics-like-bb-king'],
+  learn:['The major pentatonic is your box 1 shape moved down three frets. In A, that is fret 2. Ask a question in the minor box and answer it in the major.'],
+  drill:'A major pentatonic at fret 2. Play a minor phrase at fret 5, answer it with a major phrase at fret 2.',
+  play:'12-bar blues in A, minor question and major answer on each line.',
+  tool:{type:'scale', root:'A', scales:['major','minor']}},
+ {n:15, title:'Switch with the chords', video:['Active Melody','Mixing the major and minor pentatonic scales','https://www.activemelody.com/lesson/rock-blues-guitar-lead-mixing-major-minor-pentatonic-scales/'],
+  learn:['Major pentatonic over the A chord, minor pentatonic over D and E. C# clashes with D7, which has a C natural, so the minor box takes over there.'],
+  drill:'Major pentatonic over the A chord, minor pentatonic over D and E.',
+  play:'Full 12-bar, switching with the changes.',
+  tool:{type:'scale', root:'A', scales:['major','minor']}},
+ {n:16, title:'Add the 6th', video:null, search:'dorian minor pentatonic add 6th santana lesson',
+  learn:['Add F# (the 6th) and B (the 2nd) to the 5th-fret box. Over Am to D, that is the Santana sound.'],
+  drill:'Add F# and B to the 5th-fret box.',
+  play:'Am to D vamp. This is A Dorian.',
+  tool:{type:'scale', root:'A', scales:['dorian','minor']}},
+ {n:17, title:'Chromatic passing notes', video:null, search:'chromatic passing notes blues guitar lesson',
+  learn:['Two connectors: C to C# on the G string, and D, Eb, E on the A string. Pass through them, do not stop on them.'],
+  drill:'Use C to C# on the G string and D, Eb, E on the A string as connectors inside licks.',
+  play:'Slow blues in A, one chromatic move per phrase.',
+  tool:{type:'scale', root:'A', scales:['blues','hybrid']}},
+ {n:18, title:'Target the 3rd', video:['Active Melody','Triangle and square: major and minor pentatonic blues','https://activemelody.com/lesson/visualize-a-triangle-and-square-to-play-major-minor-pentatonic-blues-easy-blues-guitar-ep380'],
+  learn:['Land on the 3rd of each chord as it arrives: C# over A7, F# over D7, G# over E7. The chord finder shows every 3rd in blue.'],
+  drill:'Land on the 3rd of each chord: C# over A7, F# over D7, G# over E7 (D string, fret 6).',
+  play:'12-bar blues, one target note per chord change.',
+  tool:{type:'triads', set:'top', chords:['A7','D7','E7']}},
+ {n:19, title:'Slide between boxes', video:null, search:'connect pentatonic boxes slides guitar lesson',
+  learn:['Travel along the strings instead of across a box. In A minor pentatonic: G string 7 to 9, B string 8 to 10.'],
+  drill:'Find one slide into each neighbouring box.',
+  play:'Solo on two strings only, the whole length of the neck.',
+  tool:{type:'scale', root:'A', scales:['minor']}},
+ {n:20, title:'The B.B. King box', video:null, search:'BB King box guitar lesson',
+  learn:['A small area at frets 9-12 on the top three strings. First finger on A at B string fret 10. Bend B string fret 12 up a half or whole step.'],
+  drill:'Notes at frets 10 and 12 on B and high E, frets 9 and 11 on G. Bend B string fret 12.',
+  play:'12-bar blues in A using only this box.',
+  tool:{type:'grips', strings:'G-B-E', items:[['B.B. box',[[2,9],[2,11],[1,10],[1,12],[0,10],[0,12]]]], key:'A', arp:true}},
+ {n:21, title:'Triplet feel', video:['JustinGuitar','Shuffle Grooves and Strumming','https://justinguitar.com/guitar-lessons/shuffle-grooves-strumming-bg-1302','14 min'],
+  learn:['Count "1-trip-let". Play box 1 in eighth-note triplets at 60 bpm, then a shuffle: the first and third note of each triplet.'],
+  drill:'Box 1 in eighth-note triplets at 60 bpm, then a shuffle.',
+  play:'Slow 12/8 blues backing track, simple phrases locked to the triplet.',
+  tool:{type:'scale', root:'A', scales:['minor']}},
+ {n:22, title:'Sequences', video:null, search:'pentatonic sequences groups of three four guitar',
+  learn:['Play the pentatonic in groups of three, then four, up and down. Drop one into a solo as a run between phrases.'],
+  drill:'The pentatonic in groups of three, then four, ascending and descending.',
+  play:'Drop one short sequence into a solo as a run between phrases.',
+  tool:{type:'scale', root:'A', scales:['minor']}},
+ {n:23, title:'Call and response', video:null, search:'blues guitar phrasing call and response lesson',
+  learn:['Play a two-bar phrase, then rest two bars. Sing a line first, then play what you sang.'],
+  drill:'Play a two-bar phrase, rest two bars. Sing a line first, then play it.',
+  play:'Call and response with yourself over a full 12-bar.',
+  tool:{type:'scale', root:'A', scales:['minor','major']}},
+ {n:24, title:'Record and compare', video:null, search:'blues guitar solo 12 bar A backing track',
+  learn:['Record a 12-bar blues solo in A and a high-neck rhythm part for a song in G or E. Compare with your step 2 recording and choose what to repeat.'],
+  drill:'Record a 12-bar blues solo in A, and a high-neck rhythm part for a song in G or E.',
+  play:'Compare with your step 2 recording and choose what to repeat.',
+  tool:{type:'scale', root:'A', scales:['minor','major','hybrid']}}
+];
+STEPS.forEach(s=>{ s.phase = Math.ceil(s.n/6); });
+
+const CHECKPOINTS = {
+  1:['Play any major or minor chord from A, C, D, E, G, F on the top strings in all three places.','Find any natural note on all six strings in under 20 seconds.','A 12-bar in A using only triads, recorded.'],
+  2:['G, D, Em, C in three zones, switching string sets every bar.','A drawn key: play I, IV, V as triads without stopping.','The rebuilt worship part, along with the recording.'],
+  3:['A 12-bar in A that lands on the 3rd at each chord change.','The same in E.','An A Dorian vamp solo that uses the 6th on purpose.'],
+  4:['A 12-bar blues solo in A and a high-neck rhythm part, recorded.','A 2-minute solo that uses at least three positions on the neck.']
+};
+
+// Chord chart (low E to high E; -1 = don't play)
+const CHART = [
+  {name:'Open chords', sub:'The first chords everyone learns.', items:[
+    ['C','C','maj',[-1,3,2,0,1,0]],['A','A','maj',[-1,0,2,2,2,0]],['G','G','maj',[3,2,0,0,0,3]],['E','E','maj',[0,2,2,1,0,0]],
+    ['D','D','maj',[-1,-1,0,2,3,2]],['Am','A','m',[-1,0,2,2,1,0]],['Em','E','m',[0,2,2,0,0,0]],['Dm','D','m',[-1,-1,0,2,3,1]]]},
+  {name:'Blues 7ths', sub:'The sound of a 12-bar. The purple dot is the flat 7.', items:[
+    ['A7','A','7',[-1,0,2,0,2,0]],['D7','D','7',[-1,-1,0,2,1,2]],['E7','E','7',[0,2,0,1,0,0]],['B7','B','7',[-1,2,1,2,0,2]]]},
+  {name:'Moveable barre shapes', sub:'Shown at fret 1 (F and Bb). Slide them anywhere: the orange square names the chord.', items:[
+    ['E shape','F','maj',[1,3,3,2,1,1]],['E minor shape','F','m',[1,3,3,1,1,1]],['A shape','Bb','maj',[-1,1,3,3,3,1]],['A minor shape','Bb','m',[-1,1,3,3,2,1]],
+    ['E7 shape','F','7',[1,3,1,2,1,1]],['A7 shape','Bb','7',[-1,1,3,1,3,1]]]}
+];
+
+// Theory helpers, voicing generators, sound, and the fretboard renderer.
+const OPENM=[64,59,55,50,45,40];           // string index 0 = high e ... 5 = low E
+const SN=['e','B','G','D','A','E'];
+const SNAME=['high E','B','G','D','A','low E'];
+const TH=[1,1.3,1.7,2.2,2.7,3.2];
+const NM=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const ROOTS=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const LET='CDEFGAB', LPC=[0,2,4,5,7,9,11];
+const QUAL={maj:[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10]};
+const QSYM={maj:'',m:'m','7':'7',m7:'m7'};
+const QNAME={maj:'Major',m:'Minor','7':'7',m7:'m7'};
+const pcOf=(s,f)=>(OPENM[s]+f)%12;
+
+function parseNote(n){const l=LET.indexOf(n[0]);let a=0;for(const c of n.slice(1)){if(c=='#')a++;else if(c=='b')a--;}return{l,pc:(LPC[l]+a+12)%12}}
+const LSTEP={0:0,1:1,2:1,3:2,4:2,5:3,6:4,7:4,8:5,9:5,10:6,11:6};
+function spell(root,iv){const r=parseNote(root),l=(r.l+LSTEP[iv])%7,pc=(r.pc+iv)%12;let d=((pc-LPC[l])%12+12)%12;if(d>6)d-=12;return LET[l]+(d>0?'#'.repeat(d):'b'.repeat(-d))}
+function parseChord(c){const m=c.match(/^([A-G][#b]?)(.*)$/);const rest=m[2];const q=rest=='m7'?'m7':rest=='7'?'7':rest=='m'?'m':'maj';return{root:m[1],q,pc:parseNote(m[1]).pc,name:c}}
+const IVL={0:'R',1:'b2',2:'2',3:'b3',4:'3',5:'4',6:'b5',7:'5',8:'b6',9:'6',10:'b7',11:'7'};
+// chord-tone marker kind for an interval
+function chordKind(iv){return iv==0?'R':(iv==3||iv==4)?'T':iv==7?'F5':iv==10?'S7':null}
+const KCOL={R:'#FF6A2B',T:'#4C8DFF',F5:'#F3F0FF',S7:'#B58CFF',C:'#2DD4A0',G:'#BEB8E6'};
+
+// ---- triads on three adjacent strings ----
+const SETS={top:[2,1,0],mid:[3,2,1]};          // lowest string first
+const SETNAME={top:'G, B and high E',mid:'D, G and B'};
+const HIDE={top:{R:['A-shape barre',s=>({s:4,f:s[0]-2})],T:['E-shape barre',s=>({s:5,f:s[2]})],F5:['open D shape',s=>({s:3,f:s[1]-3})]},
+            mid:{R:['E-shape barre',s=>({s:5,f:s[0]-2})],T:['C shape',s=>({s:4,f:s[2]+2})],F5:['open A shape',s=>({s:4,f:s[1]-2})]}};
+const WHERE={R:'Root on the bottom',T:'Root on top',F5:'Root in the middle'};
+function triads(chord,set,maxF=15){
+  const c=parseChord(chord), q=c.q=='7'?'maj':c.q=='m7'?'m':c.q, want=QUAL[q].map(i=>(c.pc+i)%12);
+  const S=SETS[set], out=[];
+  for(let a=0;a<=maxF;a++)for(let b=0;b<=maxF;b++)for(let d=0;d<=maxF;d++){
+    const fr=[a,b,d], p=S.map((s,i)=>pcOf(s,fr[i]));
+    if(new Set(p).size<3||!p.every(x=>want.includes(x)))continue;
+    if(Math.max(...fr)-Math.min(...fr)>3)continue;
+    const low=chordKind((p[0]-c.pc+12)%12), h=HIDE[set][low], br=h[1](fr);
+    const minor=q=='m';
+    out.push({frets:fr,strings:S,where:WHERE[low],low,
+      inside:'Inside the '+(minor?h[0].replace(/^(open )?([A-G])/,(m,o,l)=>(o||'')+l+'m'):h[0]),
+      barre:br.f>=0&&br.f<=maxF?br:null});
+  }
+  return out.sort((x,y)=>Math.min(...x.frets)-Math.min(...y.frets));
+}
+
+// ---- full CAGED voicings (templates low E -> high E, offsets from root fret on root string) ----
+const LOWM=[40,45,50,55,59,64];
+const SHAPES={
+ maj:[['E',0,[0,2,2,1,0,0],'Your F barre shape'],['A',1,[null,0,2,2,2,0],'Your Bb barre shape'],['C',1,[null,0,-1,-3,-2,-3],'Open C, moved up'],['G',0,[0,-1,-3,-3,-3,0],'Open G, moved up'],['D',2,[null,null,0,2,3,2],'Open D, moved up']],
+ m:[['E',0,[0,2,2,0,0,0],'Em barre shape'],['A',1,[null,0,2,2,1,0],'Am barre shape'],['C',1,[null,0,-2,-3,-2,null],'Cm shape, top 4'],['G',0,[0,-2,-3,-3,0,0],'Gm shape'],['D',2,[null,null,0,2,3,1],'Open Dm, moved up']],
+ '7':[['E',0,[0,2,0,1,0,0],'E7 barre shape'],['A',1,[null,0,2,0,2,0],'A7 barre shape'],['C',1,[null,0,-1,0,-2,-3],'Open C7, moved up'],['G',0,[0,-1,-3,-3,-3,-2],'Open G7, moved up'],['D',2,[null,null,0,2,1,2],'Open D7, moved up']],
+ m7:[['E',0,[0,2,0,0,0,0],'Em7 barre shape'],['A',1,[null,0,2,0,1,0],'Am7 barre shape'],['C',1,[null,0,-2,0,-2,null],'Cm7 shape'],['G',0,[0,null,0,0,0,null],'Gm7 shape'],['D',2,[null,null,0,2,1,1],'Open Dm7, moved up']]};
+function voicings(chord,maxF=15){
+  const c=parseChord(chord), out=[];
+  for(const [L,rs,t,desc] of SHAPES[c.q]){
+    const r0=((c.pc-LOWM[rs])%12+12)%12;
+    for(const r of [r0,r0+12]){
+      const fr=t.map(o=>o==null?-1:r+o), pl=fr.filter(x=>x>=0);
+      if(pl.some(x=>x<0)||Math.min(...t.filter(o=>o!=null).map(o=>r+o))<0||Math.max(...pl)>maxF)continue;
+      const open=pl.includes(0);
+      const shape=L+(c.q=='maj'?'':QSYM[c.q])+' shape';
+      out.push({frets:fr,shape:L,name:open?'Open '+c.name:shape,desc:open?shape:desc,base:open?0:Math.min(...pl.filter(x=>x>0))});
+    }
+  }
+  return out.sort((a,b)=>a.base-b.base);
+}
+function checkVoicing(fr,chord){const c=parseChord(chord),want=QUAL[c.q].map(i=>(c.pc+i)%12),got=new Set();fr.forEach((f,i)=>{if(f>=0)got.add((LOWM[i]+f)%12)});return want.every((x,i)=>i==2||got.has(x))&&[...got].every(x=>want.includes(x))}
+
+// ---- scales ----
+const SCALES={
+ minor:{name:'Minor pentatonic',iv:[0,3,5,7,10],base:[0,3,5,7,10]},
+ blues:{name:'Blues scale',iv:[0,3,5,6,7,10],base:[0,3,5,7,10]},
+ hybrid:{name:'Minor + major 3rd',iv:[0,3,4,5,7,10],base:[0,3,5,7,10]},
+ dorian:{name:'Dorian (add 2 and 6)',iv:[0,2,3,5,7,9,10],base:[0,3,5,7,10]},
+ major:{name:'Major pentatonic',iv:[0,2,4,7,9],base:[0,2,4,7,9]},
+ mixo:{name:'Mixolydian (add 4 and b7)',iv:[0,2,4,5,7,9,10],base:[0,2,4,7,9]}};
+const BOXW=[[0,3],[2,5],[4,8],[7,10],[9,12]];
+function boxWindow(rootPc,scale,b,maxF=17){
+  const minorRoot=SCALES[scale].base.includes(3)?rootPc:(rootPc+9)%12;   // major family: relative minor
+  const R=((minorRoot-4)%12+12)%12;  // fret of minor root on low E
+  let [lo,hi]=BOXW[b]; lo+=R; hi+=R;
+  if(hi>maxF&&lo-12>=0){lo-=12;hi-=12}
+  return [lo,hi];
+}
+
+// ---- sound: plucked string (Karplus-Strong) ----
+let AC=null, OUT=null; const BUF={};
+function audio(){
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;
+    const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+    OUT=AC.createGain();OUT.gain.value=.8;OUT.connect(lp);lp.connect(comp);comp.connect(AC.destination)}
+  if(AC.state=='suspended')AC.resume().catch(()=>{});
+  return AC;
+}
+function pluckBuf(m){
+  if(BUF[m])return BUF[m];
+  const sr=AC.sampleRate,f=440*2**((m-69)/12),N=Math.floor(sr*2.8),P=Math.max(2,Math.round(sr/f));
+  const b=AC.createBuffer(1,N,sr),y=b.getChannelData(0),d=Math.pow(.001,1/(2.6*f));
+  let prev=0;for(let i=0;i<P;i++){prev=prev*.45+(Math.random()*2-1)*.55;y[i]=prev}
+  for(let i=P;i<N;i++)y[i]=d*.5*(y[i-P]+(i-P-1>=0?y[i-P-1]:0));
+  let pk=0;for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(y[i]));for(let i=0;i<N;i++)y[i]*=.85/pk;
+  return BUF[m]=b;
+}
+function playMidi(m,delay=0,vol=.55){
+  const c=audio();if(!c)return;
+  const t=c.currentTime+.01+delay,src=c.createBufferSource(),g=c.createGain();
+  src.buffer=pluckBuf(m);g.gain.setValueAtTime(vol,t);g.gain.setTargetAtTime(0,t+2.2,.15);
+  src.connect(g);g.connect(OUT);src.start(t);src.stop(t+2.8);
+}
+// notes: [[s,f],...] any order; strum low to high
+function strum(notes,gap=.035){[...notes].sort((a,b)=>b[0]-a[0]).forEach(([s,f],i)=>playMidi(OPENM[s]+f,i*gap,.42))}
+function arp(notes,gap=.28){[...notes].sort((a,b)=>b[0]-a[0]||a[1]-b[1]).forEach(([s,f],i)=>playMidi(OPENM[s]+f,i*gap,.5))}
+
+// ---- fretboard ----
+function widths(total,n,r=.965){let s=0;for(let i=0;i<n;i++)s+=r**i;const w=[];for(let i=0;i<n;i++)w.push(Math.round(total*r**i/s));w[n-1]+=total-w.reduce((a,b)=>a+b,0);return w}
+// marks: {"s:f": {k, t, dim}}
+function neck({frets=15,marks={},zone=null,hiNames=false,total=1170,extraTop=''}={}){
+  const w=widths(total,frets);let rows='';
+  for(let s=0;s<6;s++){
+    let cells='';
+    for(let f=0;f<=frets;f++){
+      const cw=f==0?56:w[f-1], m=marks[s+':'+f];
+      const inl=((s==2&&[3,5,7,9,15,17].includes(f))||((s==1||s==3)&&f==12))?'<div class="inl"></div>':'';
+      const z=zone&&f>=zone[0]&&f<=zone[1]?' z':'';
+      const mk=m?`<div class="mk ${m.k}${m.dim?' dim':''}">${m.t??''}</div>`:'';
+      cells+=`<div class="cell${f==0?' f0':''}${z}" data-s="${s}" data-f="${f}" style="width:${cw}px" role="button" tabindex="-1" aria-label="${SNAME[s]} string, fret ${f}">${inl}${mk}</div>`;
+    }
+    rows+=`<div class="str"><div class="ln" style="height:${TH[s]}px"></div><div class="nm${hiNames&&s<3?' hi':''}">${SN[s]}</div>${cells}</div>`;
+  }
+  let fn='<div style="width:30px"></div>';
+  for(let f=0;f<=frets;f++)fn+=`<div class="${[3,5,7,9,12,15,17].includes(f)?'big':''}" style="width:${f==0?56:w[f-1]}px">${f}</div>`;
+  return `<div class="neck"><div class="neck-in">${extraTop}${rows}<div class="fn">${fn}</div></div></div>`;
+}
+function bandRow(frets,total,items){ // items: [{lo,hi,label,on,idx}]
+  const w=widths(total,frets), x=f=>30+(f==0?0:56+w.slice(0,f-1).reduce((a,b)=>a+b,0));
+  const xr=f=>30+56+w.slice(0,f).reduce((a,b)=>a+b,0);
+  let h='<div class="band" style="position:relative;height:52px;width:'+(30+56+total)+'px">';
+  for(const it of items){const L=it.lo==0?30:x(it.lo),R=xr(Math.min(it.hi,frets));
+    h+=`<button class="bx" data-v="${it.idx}" style="position:absolute;left:${L}px;width:${R-L-2}px;top:${(it.idx%2)*26}px;height:22px;background:${it.on?'#FF6A2B':'#FFFFFF12'};color:${it.on?'#07060D':'#CFC9EA'}">${it.label}</button>`}
+  return h+'</div>';
+}
+
+// ---- mini chord diagram (low E -> high E) ----
+function diagram(frets,rootName,q,w=132,h=141){
+  const rp=parseNote(rootName).pc, pl=frets.filter(f=>f>0);
+  const base=(frets.includes(0)||Math.max(...pl)<=4)?1:Math.min(...pl);
+  const x0=36,y0=30,sx=20,sy=24;let o=`<svg width="${w}" height="${h}" viewBox="0 0 150 160" aria-hidden="true">`;
+  for(let i=0;i<6;i++){const x=x0+i*sx;o+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+5*sy}" stroke="#8E88B0" stroke-width="${(1+(5-i)*.25).toFixed(2)}"/>`}
+  for(let j=0;j<6;j++){const y=y0+j*sy,nut=j==0&&base==1;o+=`<line x1="${x0}" y1="${y}" x2="${x0+5*sx}" y2="${y}" stroke="${nut?'#E9E5FF':'rgba(190,184,230,0.35)'}" stroke-width="${nut?5:1.5}"/>`}
+  if(base>1)o+=`<text x="${x0-10}" y="${y0+sy*.5+4}" fill="#8F88B5" font-family="JetBrains Mono" font-size="11" text-anchor="end">${base}fr</text>`;
+  frets.forEach((f,i)=>{const x=x0+i*sx;
+    if(f<0){o+=`<text x="${x}" y="${y0-9}" fill="#6E6894" font-family="JetBrains Mono" font-size="12" text-anchor="middle">×</text>`;return}
+    const iv=((LOWM[i]+f-rp)%12+12)%12, k=chordKind(iv)||'G', c=KCOL[k];
+    if(f==0){o+=`<circle cx="${x}" cy="${y0-13}" r="5" fill="none" stroke="${c}" stroke-width="2"/>`;return}
+    const y=y0+(f-base+.5)*sy;
+    o+=k=='R'?`<rect x="${x-8}" y="${y-8}" width="16" height="16" rx="5" fill="${c}"/>`:`<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`;
+  });
+  return o+'</svg>';
+}
+// low-first fret array -> [[s,f]] board coords
+const toNotes=fr=>fr.map((f,i)=>[5-i,f]).filter(([s,f])=>f>=0);
+const fstr=fr=>fr.map(f=>f<0?'x':f).join('-');
+
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const USERS={doug:{name:'Doug',init:'D'},abel:{name:'Abel',init:'A'}};
+const PARTS=[['l','Learn'],['w','Watch'],['p','Play']];
+
+// ---------- state ----------
+const S={user:'doug',prog:{doug:{},abel:{}},labels:'iv',
+  lesson:{},                                  // per-step tool state
+  finder:{root:'G',q:'maj',view:'full',sel:null},
+  notes:{mode:'nat',light:'C',quiz:false,shown:{}},
+  triads:{chord:'A',set:'top',sel:null},
+  boxes:{root:'A',scale:'minor',box:-1},
+  caged:{root:'C',sel:null}};
+try{const u=localStorage.getItem('rl-user');if(USERS[u])S.user=u;
+  for(const k in USERS){const p=JSON.parse(localStorage.getItem('rl-prog-'+k)||'null');if(p&&p.steps)S.prog[k]=p.steps}}catch(e){}
+const P=()=>S.prog[S.user];
+const stepState=n=>P()[n]||{};
+const isDone=n=>!!stepState(n).d;
+const current=()=>{for(const s of STEPS)if(!isDone(s.n))return s.n;return 24};
+let DB=null,dirty={};
+function save(user){
+  try{localStorage.setItem('rl-prog-'+user,JSON.stringify({steps:S.prog[user]}))}catch(e){}
+  if(DB){clearTimeout(dirty[user]);dirty[user]=setTimeout(()=>{DB.doc('progress/'+user).set({steps:S.prog[user],at:Date.now()}).then(()=>setSync('Saved')).catch(()=>setSync('Saved on this device'))},400)}
+}
+function setPart(n,k,v){const p=P();p[n]={...(p[n]||{}),[k]:v};if(k!=='d'){const st=p[n];if(st.l&&st.w&&st.p)st.d=true}save(S.user);render()}
+function setSync(t){const e=$('#sync');if(e)e.textContent=t}
+
+// ---------- shell ----------
+const LOGO='<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 L26 10 L22 26 L8 26 L4 10 Z" fill="none" stroke="#FF6A2B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="15" r="3.5" fill="#FF6A2B"/></svg>';
+const CHECK='<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 6.2 L5 8.5 L9.5 3.5" fill="none" stroke="#12060A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW='<svg width="18" height="18" viewBox="0 0 20 20"><path d="M7.5 4 L13.5 10 L7.5 16" fill="none" stroke="#12060A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function topbar(sec){
+  const who=Object.entries(USERS).map(([k,u])=>`<button class="${k}${S.user==k?' on':''}" data-user="${k}" aria-pressed="${S.user==k}"><span class="av">${u.init}</span>${u.name}</button>`).join('');
+  return `<header class="top"><div class="l"><a class="logo" href="#home">${LOGO}Rootlight</a><nav class="nav">
+  <a href="#home" class="${sec=='home'?'on':''}">Home</a><a href="#step-${current()}" class="${sec=='lesson'?'on':''}">Lessons</a><a href="#finder" class="${sec=='ref'?'on':''}">Reference</a></nav></div>
+  <div style="display:flex;align-items:center;gap:14px"><span class="sync" id="sync"></span><div class="who" role="group" aria-label="Who is practicing">${who}</div></div></header>`;
+}
+
+// ---------- home ----------
+function home(){
+  const cur=current(),st=STEPS[cur-1],ph=PHASES[st.phase-1],ss=stepState(cur),nParts=PARTS.filter(([k])=>ss[k]).length;
+  const doneCount=STEPS.filter(s=>isDone(s.n)).length;
+  const phases=PHASES.map(p=>{
+    const here=p.n==st.phase;
+    const rows=STEPS.filter(s=>s.phase==p.n).map(s=>{
+      const cls=s.n==cur?'cur':isDone(s.n)?'done':'';
+      return `<a class="st ${cls}" href="#step-${s.n}"><span class="num">${isDone(s.n)?'✓':s.n}</span>${esc(s.title)}</a>`}).join('');
+    return `<div class="ph${here?' here':''}"><div class="eyebrow" style="font-size:11px;line-height:14px;color:${here?'var(--or)':'var(--m3)'}">Phase ${p.n}${here?' · you are here':''}</div>
+      <div class="t">${esc(p.name)}</div>${rows}<a class="cp" href="#checkpoint-${p.n}" title="${esc(CHECKPOINTS[p.n].join(' '))}"><i></i>CHECKPOINT · RECORD IT</a></div>`}).join('');
+  return `<section class="hero"><div style="display:flex;flex-direction:column;gap:14px">
+    <div class="eyebrow" style="font-size:13px;font-weight:700;color:var(--or2)">${USERS[S.user].name} · Phase ${ph.n} · ${esc(ph.name)}</div>
+    <div class="big">Step ${cur}<span> / 24</span></div>
+    <p class="lede">No calendar. A step takes as long as it takes. Move on when you can play the drill from memory, even slowly.${doneCount?` <b style="color:#fff">${doneCount} of 24 steps done.</b>`:''}</p></div>
+   <div class="next"><div class="row"><span class="eyebrow" style="color:#FFB38A">Up next · Step ${cur}</span><span style="font-size:13px">${nParts} of 3 parts done</span></div>
+    <h2>${esc(st.title)}</h2><p>${esc(st.lede||st.drill)}</p>
+    <div class="parts">${PARTS.map(([k,l])=>`<button data-part="${k}" data-step="${cur}" aria-pressed="${!!ss[k]}"><span class="tick${ss[k]?' on':''}">${ss[k]?CHECK:''}</span>${l}</button>`).join('')}</div>
+    <a class="cta" href="#step-${cur}">Continue step ${cur} ${ARROW}</a></div></section>
+  <section class="road"><div class="hd"><h3 class="sec">Your 24 steps</h3><span class="eyebrow" style="color:var(--m3)">Move on when it feels easy</span></div>
+   <div class="phases">${phases}</div></section>`;
+}
+function checkpoint(n){
+  const p=PHASES[n-1];
+  return `<div class="lhead"><div style="display:flex;flex-direction:column;gap:14px"><div class="crumb eyebrow"><a href="#home">‹ All steps</a><span style="color:var(--m4)">/</span><span style="color:var(--or)">Phase ${n} checkpoint</span></div>
+  <h1 class="t">Checkpoint ${n}</h1><p class="sub">${esc(p.name)}. Record it on your phone. If one part is shaky, repeat the weakest step, not the whole phase.</p></div></div>
+  <div class="prac" style="padding-top:0">${CHECKPOINTS[n].map((c,i)=>`<div class="card"><span class="eyebrow" style="color:var(--bl)">Part ${i+1}</span><p>${esc(c)}</p></div>`).join('')}</div>
+  <div class="foot"><p>Checkpoints are for you, not a test. Listen back and pick one thing to repeat.</p><a class="ghost" href="#home">Back to all steps</a></div>`;
+}
+
+// ---------- lesson ----------
+function lesson(n){
+  const st=STEPS[n-1],ss=stepState(n),ph=PHASES[st.phase-1];
+  const pills=PARTS.map(([k,l])=>`<button class="pill${ss[k]?' on':''}" data-part="${k}" data-step="${n}" aria-pressed="${!!ss[k]}"><i></i>${l}</button>`).join('');
+  const v=st.video, vurl=v?v[2]:YT(st.search);
+  const learn=`<div class="card learn"><span class="eyebrow" style="color:var(--or)">Learn · ${st.mins||1} min read</span><h2>${esc(st.learnTitle||'The idea')}</h2>${st.learn.map(p=>`<p>${p}</p>`).join('')}</div>`;
+  const watch=`<a class="card watch" href="${esc(vurl)}" target="_blank" rel="noopener" data-watch="${n}"><div class="thumb"><div class="play"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M8 5 L21 13 L8 21 Z" fill="#07060D"/></svg></div>${v&&v[3]?`<div class="dur">~${esc(v[3])}</div>`:''}</div>
+    <div style="display:flex;flex-direction:column;gap:6px;padding:0 4px"><span class="eyebrow" style="color:var(--bl)">Watch · ${esc(v?v[0]:'YouTube search')}</span><div class="tt">${esc(v?v[1]:'Find a lesson on this step')}</div><div class="ds">Watch it once when you start the step, then spend the time playing.${v?'':' No single pick yet: this opens a search.'}</div></div>
+    <div class="mapslot"><span>Map slot: ${esc(mapShort(n))}</span><span class="mono" style="color:var(--m3);font-size:12px">OPENS IN A NEW TAB ↗</span></div></a>`;
+  const next=STEPS[n]||null, prev=STEPS[n-2]||null;
+  return `<div class="lhead"><div style="display:flex;flex-direction:column;gap:14px">
+    <div class="crumb eyebrow"><a href="#home">‹ All steps</a><span style="color:var(--m4)">/</span><span style="color:var(--or)">Phase ${ph.n} · Step ${n} of 24</span></div>
+    <h1 class="t">${esc(st.title)}</h1><p class="sub">${esc(st.lede||st.learn[0].replace(/<[^>]+>/g,''))}</p></div><div class="pills">${pills}</div></div>
+  <div class="lw">${learn}${watch}</div>
+  <section class="try" id="tool">${tool(n)}</section>
+  <div class="prac">
+    <div class="card"><span class="eyebrow" style="color:var(--or)">Drill</span><p>${esc(st.drill)}</p>${st.drillNote?`<small>${esc(st.drillNote)}</small>`:''}</div>
+    <div class="card"><span class="eyebrow" style="color:var(--bl)">Play</span><p>${esc(st.play)}</p><small style="font-family:var(--ui)">Or just play. Any day counts.</small></div>
+    <div class="card"><span class="eyebrow" style="color:var(--m3)">Map</span><p>${esc(mapFor(n))}</p><small style="font-family:var(--ui)"><a href="#notes">Open Every note ›</a></small></div></div>
+  <div class="foot"><p>Move on when you can play the drill from memory, even slowly. If it drags, move on anyway. It goes into your review pile.</p>
+   <div class="btns" style="gap:12px">${prev?`<a class="ghost" href="#step-${n-1}">‹ Step ${n-1}</a>`:''}${next?`<a class="ghost" href="#step-${n+1}">Next: ${esc(next.title)}</a>`:''}
+   <button class="done-b${ss.d?' is':''}" data-done="${n}">${ss.d?`Step ${n} done ✓`:`Mark step ${n} done`}</button></div></div>`;
+}
+
+// ---------- tools ----------
+const L=()=>S.labels;
+function labelFor(root,iv,s,f){return L()=='iv'?IVL[iv]:spell(root,iv)}
+function labelToggle(){return `<div class="chips" role="group" aria-label="Labels"><button class="chip blue${L()=='iv'?' on':''}" data-labels="iv">R 3 5</button><button class="chip blue${L()=='nm'?' on':''}" data-labels="nm">Note names</button></div>`}
+function TS(n){return S.lesson[n]||(S.lesson[n]={ci:0,sel:null,si:0,box:-1,gi:0})}
+
+function triadBlock(chord,set,sel,zone,opts={}){
+  const c=parseChord(chord), list=triads(chord,set), marks={};
+  if(sel==null||sel>=list.length){sel=list.findIndex(t=>zone?Math.min(...t.frets)>=zone[0]&&Math.max(...t.frets)<=zone[1]:Math.min(...t.frets)>=3);if(sel<0)sel=0}
+  const tri=list[sel];
+  list.forEach((t,i)=>t.strings.forEach((s,j)=>{const f=t.frets[j],iv=((pcOf(s,f)-c.pc)%12+12)%12,key=s+':'+f;
+    if(i==sel||!marks[key])marks[key]={k:chordKind(iv),t:labelFor(c.root,iv),dim:i!=sel}}));
+  if(tri&&tri.barre){const k=tri.barre.s+':'+tri.barre.f;if(!marks[k])marks[k]={k:'A',t:L()=='iv'?'R':c.root}}
+  const cards=list.map((t,i)=>`<button class="shape${i==sel?' on':''}" data-shape="${i}"><span class="r1">0${i+1}<b>${t.where}</b></span><span class="fr">${t.frets.join('-')}</span><span class="d">${esc(t.inside)}</span><span class="d">${t.barre?`Barre root: ${SNAME[t.barre.s]} string, fret ${t.barre.f}`:'Open strings'}</span></button>`).join('');
+  return {sel,tri,html:neck({frets:15,marks,zone,hiNames:set=='top'})+`<div class="shapes">${cards}</div>`};
+}
+function tool(n){
+  const st=STEPS[n-1],t=st.tool,ts=TS(n);
+  if(t.type=='triads'){
+    const chord=t.chords[ts.ci]||t.chords[0],c=parseChord(chord);
+    const b=triadBlock(chord,t.set,ts.sel,t.zone);ts.sel=b.sel;ts.notes=b.tri?b.tri.strings.map((s,j)=>[s,b.tri.frets[j]]):[];
+    const chips=t.chords.length>1?`<div class="chips">${t.chords.map((x,i)=>`<button class="chip${i==ts.ci?' on':''}" data-chord="${i}">${esc(x)}</button>`).join('')}</div>`:'';
+    const nm=c.root+(c.q=='m'||c.q=='m7'?' minor':' major');
+    return `<div class="tryhd"><div><span class="eyebrow" style="color:var(--or)">Play with it · tap a note to hear it</span><h2>${esc(nm)}, all ${t.set=='top'?'top-string':'middle-string'} shapes${c.q=='7'?' (the triad inside '+esc(chord)+')':''}</h2></div>
+      <div class="btns"><button class="b pri" data-strum>Strum shape</button><button class="b" data-arp>Pick it slowly</button><a class="b" href="#triads" data-open="${esc(chord)}|${t.set}">Open full explorer</a></div></div>
+      <div class="tools">${chips}${labelToggle()}</div>${b.html}`;
+  }
+  if(t.type=='grips'){
+    const g=t.items[ts.gi]||t.items[0], gn=g[0], isChord=/^[A-G]/.test(gn)&&gn!='B.B. box';
+    const root=isChord?parseChord(gn.replace(/sus[24]/,'')).root:(t.key||'A'), rp=parseNote(root).pc, marks={};
+    t.items.forEach((it,i)=>{if(i==ts.gi)return;it[1].forEach(([s,f])=>{const k=s+':'+f;if(!marks[k])marks[k]={k:'G',t:'',dim:true}})});
+    g[1].forEach(([s,f])=>{const iv=((pcOf(s,f)-rp)%12+12)%12;marks[s+':'+f]={k:chordKind(iv)||'G',t:labelFor(root,iv)}});
+    ts.notes=g[1];
+    return `<div class="tryhd"><div><span class="eyebrow" style="color:var(--or)">Play with it · tap a note to hear it</span><h2>${esc(st.title)} · ${esc(t.strings)} strings</h2></div>
+      <div class="btns"><button class="b pri" data-strum>${t.arp?'Play the notes':'Strum it'}</button><button class="b" data-arp>Pick it slowly</button></div></div>
+      <div class="tools"><div class="chips">${t.items.map((it,i)=>`<button class="chip${i==ts.gi?' on':''}" data-grip="${i}">${esc(it[0])}</button>`).join('')}</div>${labelToggle()}</div>
+      ${neck({frets:15,marks,hiNames:true})}<p class="sub" style="padding-top:14px;font-size:15px">Frets: ${g[1].slice().sort((a,b)=>b[0]-a[0]).map(([s,f])=>SN[s]+' '+f).join(', ')}. Orange is the root${t.key?` of ${esc(t.key)}`:''}.</p>`;
+  }
+  if(t.type=='scale'){
+    const sc=t.scales[ts.si]||t.scales[0];
+    return `<div class="tryhd"><div><span class="eyebrow" style="color:var(--or)">Play with it · tap a note to hear it</span><h2>${esc(t.root)} ${esc(SCALES[sc].name.toLowerCase())}</h2></div>
+      <div class="btns"><a class="b" href="#boxes" data-openbox="${esc(t.root)}|${sc}">Open pentatonic boxes</a></div></div>
+      <div class="tools"><div class="chips">${t.scales.map((x,i)=>`<button class="chip${i==ts.si?' on':''}" data-scale="${i}">${esc(SCALES[x].name)}</button>`).join('')}</div>
+      <div class="chips">${['All',1,2,3,4,5].map((b,i)=>`<button class="chip blue${ts.box==i-1?' on':''}" data-box="${i-1}">${i?'Box '+b:'All'}</button>`).join('')}</div>${labelToggle()}</div>
+      ${scaleNeck(t.root,sc,ts.box)}`;
+  }
+  return '';
+}
+function scaleNeck(root,sc,box){
+  const rp=parseNote(root).pc, d=SCALES[sc], marks={}, zone=box>=0?boxWindow(rp,sc,box):null;
+  for(let s=0;s<6;s++)for(let f=0;f<=17;f++){const iv=((pcOf(s,f)-rp)%12+12)%12;if(!d.iv.includes(iv))continue;
+    const k=iv==0?'R':!d.base.includes(iv)?(iv==4?'T':'C'):(iv==4&&!d.base.includes(3))?'G':'G';
+    marks[s+':'+f]={k,t:labelFor(root,iv),dim:zone&&(f<zone[0]||f>zone[1])}}
+  const lg=`<div class="legend"><div class="lg"><span><i style="background:#FF6A2B;border-radius:4px"></i>${esc(root)} root</span><span><i style="background:#17142A;border:2px solid #BEB8E6"></i>${d.base.includes(3)?'Minor pentatonic':'Major pentatonic'} notes</span>${d.iv.length>5?`<span><i style="background:${d.iv.includes(4)&&!d.base.includes(4)?'#4C8DFF':'#2DD4A0'}"></i>Added colour notes</span>`:''}<span class="note">Box numbers follow the minor pentatonic. Box 1 is the one you know.</span></div></div>`;
+  return neck({frets:17,marks,zone,hiNames:false})+lg;
+}
+
+// ---------- reference ----------
+const TABS=[['finder','Chord finder'],['notes','Every note'],['chart','Chord chart'],['triads','Triad shapes'],['boxes','Pentatonic boxes'],['caged','CAGED map']];
+function rhead(id,title,sub){return `<section class="rhead"><div style="display:flex;flex-direction:column;gap:12px"><span class="eyebrow" style="color:var(--or)">Reference</span><h1>${title}</h1><p>${sub}</p></div>
+  <nav class="tabs">${TABS.map(([k,l])=>`<a href="#${k}" class="${k==id?'on':''}">${l}</a>`).join('')}</nav></section>`}
+const rootKeys=(cur,attr)=>`<div class="chips" role="group" aria-label="Root">${ROOTS.map(r=>`<button class="key${r==cur?' on':''}" data-${attr}="${r}">${r}</button>`).join('')}</div>`;
+function legendChord(root,q,note){const c=QUAL[q];return `<div class="lg"><span><i style="background:#FF6A2B;border-radius:4px"></i>${root} root</span><span><i style="background:#4C8DFF"></i>${spell(root,c[1])} (${c[1]==3?'b3':'3rd'})</span><span><i style="background:#F3F0FF"></i>${spell(root,7)} (5th)</span>${c[3]?`<span><i style="background:#B58CFF"></i>${spell(root,10)} (b7)</span>`:''}<span class="note">${note}</span></div>`}
+function finder(){
+  const F=S.finder,ch=F.root+QSYM[F.q],c=parseChord(ch),q=QUAL[F.q];
+  const picker=`<div class="tools">${rootKeys(F.root,'froot')}<div class="chips">${['maj','m','7','m7'].map(k=>`<button class="chip${F.q==k?' on':''}" data-fq="${k}">${QNAME[k]}</button>`).join('')}</div>
+    <div class="chips">${[['full','Full chords'],['top','Top-string triads'],['mid','Middle triads']].map(([k,l])=>`<button class="chip blue${F.view==k?' on':''}" data-fview="${k}">${l}</button>`).join('')}</div></div>`;
+  let neckH,strip,notes;
+  if(F.view=='full'){
+    const V=voicings(ch);if(F.sel==null||F.sel>=V.length){F.sel=Math.max(0,V.findIndex(v=>v.shape=='E'))}
+    const sel=V[F.sel],marks={};
+    for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const iv=((pcOf(s,f)-c.pc)%12+12)%12;if(q.includes(iv))marks[s+':'+f]={k:chordKind(iv),t:labelFor(F.root,iv),dim:true}}
+    toNotes(sel.frets).forEach(([s,f])=>marks[s+':'+f].dim=false);
+    notes=toNotes(sel.frets);neckH=neck({frets:15,marks});
+    strip=`<div class="vhd"><h2>${V.length} places to play ${esc(ch)}</h2><span class="eyebrow" style="color:var(--m3)">Low E to high E · tap one to light it up</span></div>
+     <div class="voic">${V.map((v,i)=>`<button class="vc${i==F.sel?' on':''}" data-voice="${i}"><span class="pos">Fret ${v.base}${i==F.sel?' · showing':''}</span>${diagram(v.frets,F.root,F.q)}<span class="nm">${esc(v.name)}</span><span class="ds">${esc(v.desc)}</span><span class="fs">${fstr(v.frets)}</span></button>`).join('')}</div>`;
+  }else{
+    const b=triadBlock(ch,F.view,F.sel,null);F.sel=b.sel;notes=b.tri.strings.map((s,j)=>[s,b.tri.frets[j]]);
+    neckH=b.html;strip=`<p class="sub" style="padding:16px 0 64px;font-size:15px">Triads use three strings, so a 7 chord shows its ${F.q=='m7'?'minor':'major'} triad here. Switch to Full chords for the b7.</p>`;
+  }
+  return rhead('finder','Every place to play a chord','Pick a chord. Every root, 3rd and 5th on the neck lights up, and the shapes underneath show you every place to grab it.')+picker+neckH+
+   `<div class="legend">${legendChord(F.root,F.q,'Faded notes are chord tones outside the shape you picked.')}<div class="btns"><button class="b pri" data-strumnotes>Strum it</button>${labelToggle()}</div></div>`+strip;
+}
+function everyNote(){
+  const N=S.notes,lp=parseNote(N.light).pc,marks={},nat=[0,2,4,5,7,9,11];
+  for(let s=0;s<6;s++)for(let f=0;f<=12;f++){const pc=pcOf(s,f),key=s+':'+f,shown=N.shown[key];
+    const show=nat.includes(pc)||N.mode=='all';
+    if(N.quiz){marks[key]=show?(shown?{k:'N',t:NM[pc]}:{k:'q',t:''}):null;continue}
+    if(pc==lp)marks[key]={k:'R',t:NM[pc]};else marks[key]=show?{k:'N',t:NM[pc]}:{k:'n',t:NM[pc]}}
+  const lights=(N.mode=='all'?ROOTS:['C','D','E','F','G','A','B']);
+  const ctrl=`<div class="tools"><div class="chips"><button class="chip${N.mode=='nat'?' on':''}" data-nmode="nat">Naturals</button><button class="chip${N.mode=='all'?' on':''}" data-nmode="all">All 12 notes</button><button class="chip blue${N.quiz?' on':''}" data-quiz>Hide names (quiz me)</button></div>
+   ${N.quiz?'':`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:14px;color:var(--m2)">Light up</span><div class="chips">${lights.map(r=>`<button class="key${r==N.light?' on':''}" data-light="${r}">${r}</button>`).join('')}</div></div>`}</div>`;
+  const tips=[['No fret between','B to C and E to F. Every other pair of naturals has a sharp or flat between them.'],['Fret 12 starts over','Everything above the 12th fret repeats the open strings an octave up.'],['Octave shape','From a root on the E or A string: two strings over, two frets up. Crossing onto the B string, add one more fret.']];
+  return rhead('notes','Every note on the neck',N.quiz?'Quiz mode: tap a circle to reveal the note and hear it. Say the name before you tap.':'Every natural note up to the 12th fret. After 12 it all repeats. Pick a note to light up everywhere it lives, and tap any fret to hear it.')+ctrl+neck({frets:12,marks})+
+   (N.quiz?`<div class="legend"><div class="lg"><span class="note">${Object.keys(N.shown).length} revealed</span></div><button class="b" data-requiz>Hide them again</button></div>`:'')+
+   `<div class="tips">${tips.map(([a,b])=>`<div class="card"><span class="eyebrow" style="color:var(--bl)">${a}</span><p>${b}</p></div>`).join('')}</div>`;
+}
+function chart(){
+  return rhead('chart','Chord chart','The chords you\'ll reach for most, coloured the same way as everything else: orange root, blue 3rd, white 5th. Tap any chord to hear it.')+
+   `<div class="legend" style="padding-top:0"><div class="lg"><span><i style="background:#FF6A2B;border-radius:4px"></i>Root</span><span><i style="background:#4C8DFF"></i>3rd</span><span><i style="background:#F3F0FF"></i>5th</span><span><i style="background:#B58CFF"></i>Flat 7</span><span class="note">Ring = play open · × = don't play · numbers read low E to high E</span></div></div>`+
+   CHART.map((g,gi)=>`<section class="cgroup"><div class="h"><h2>${esc(g.name)}</h2><span>${esc(g.sub)}</span></div><div class="cards">${g.items.map(([n,r,q,f],i)=>`<button class="cc" data-cc="${gi}:${i}"><span class="nm${n.length>3?' sm':''}">${esc(n)}</span>${diagram(f,r,q)}<span class="fs">${fstr(f)}</span></button>`).join('')}</div></section>`).join('')+'<div style="height:28px"></div>';
+}
+function triadRef(){
+  const T=S.triads,c=parseChord(T.chord);
+  const b=triadBlock(T.chord,T.set,T.sel,null);T.sel=b.sel;
+  return rhead('triads','Triad shapes','Every major and minor triad on the top three strings and the middle three. Tap a shape to light it up and hear it.')+
+   `<div class="tools">${rootKeys(c.root,'troot')}<div class="chips"><button class="chip${c.q=='maj'?' on':''}" data-tq="maj">Major</button><button class="chip${c.q=='m'?' on':''}" data-tq="m">Minor</button></div>
+    <div class="chips"><button class="chip blue${T.set=='top'?' on':''}" data-tset="top">G, B, high E</button><button class="chip blue${T.set=='mid'?' on':''}" data-tset="mid">D, G, B</button></div></div>`+b.html+
+   `<div class="legend">${legendChord(c.root,c.q,'The dashed square is the barre chord root this shape lives in.')}<div class="btns"><button class="b pri" data-strumtri>Strum shape</button>${labelToggle()}</div></div><div style="height:40px"></div>`;
+}
+function boxes(){
+  const B=S.boxes;
+  return rhead('boxes','Pentatonic boxes','The five boxes of the pentatonic, joined into one neck. Pick a box to light it up, or add the colour notes from Phase 3.')+
+   `<div class="tools">${rootKeys(B.root,'broot')}<div class="chips">${Object.entries(SCALES).map(([k,v])=>`<button class="chip${B.scale==k?' on':''}" data-bscale="${k}">${esc(v.name)}</button>`).join('')}</div></div>
+   <div class="tools"><div class="chips">${['All',1,2,3,4,5].map((b,i)=>`<button class="chip blue${B.box==i-1?' on':''}" data-bbox="${i-1}">${i?'Box '+b:'All'}</button>`).join('')}</div>${labelToggle()}</div>`+scaleNeck(B.root,B.scale,B.box)+'<div style="height:40px"></div>';
+}
+function caged(){
+  const C=S.caged,V=voicings(C.root),c=parseChord(C.root),marks={};
+  for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const iv=((pcOf(s,f)-c.pc)%12+12)%12;if(QUAL.maj.includes(iv))marks[s+':'+f]={k:chordKind(iv),t:labelFor(C.root,iv),dim:C.sel!=null}}
+  if(C.sel!=null)toNotes(V[C.sel].frets).forEach(([s,f])=>marks[s+':'+f].dim=false);
+  const items=V.map((v,i)=>{const pl=v.frets.filter(f=>f>=0);return{lo:Math.min(...pl),hi:Math.max(...pl),label:v.shape,on:i==C.sel,idx:i}});
+  return rhead('caged','CAGED map','Every major chord is five shapes stitched along the neck: C, A, G, E and D. Each band is one shape. Tap a band to light it up and hear it.')+
+   `<div class="tools">${rootKeys(C.root,'croot')}${labelToggle()}</div>`+neck({frets:15,marks,extraTop:bandRow(15,1170,items)})+
+   `<div class="legend">${legendChord(C.root,'maj','The shapes overlap: the end of one shape is the start of the next.')}<button class="b" data-cagedall>Show the whole neck</button></div><div style="height:40px"></div>`;
+}
+
+// ---------- router ----------
+function route(){const h=location.hash.slice(1)||'home';return h}
+function render(){
+  const h=route();let sec='home',body;
+  let m;
+  if((m=h.match(/^step-(\d+)$/))&&+m[1]>=1&&+m[1]<=24){sec='lesson';body=lesson(+m[1])}
+  else if((m=h.match(/^checkpoint-([1-4])$/))){body=checkpoint(+m[1])}
+  else if(h=='finder'){sec='ref';body=finder()}
+  else if(h=='notes'){sec='ref';body=everyNote()}
+  else if(h=='chart'){sec='ref';body=chart()}
+  else if(h=='triads'){sec='ref';body=triadRef()}
+  else if(h=='boxes'){sec='ref';body=boxes()}
+  else if(h=='caged'){sec='ref';body=caged()}
+  else body=home();
+  const y=scrollY;
+  $('#app').innerHTML=topbar(sec)+`<main>${body}</main>`;
+  if(render.keep)scrollTo(0,y);render.keep=false;
+}
+function rerender(){render.keep=true;render()}
+let lastHash=location.hash;
+addEventListener('hashchange',()=>{lastHash=location.hash;render();scrollTo(0,0)});
+
+// ---------- events ----------
+let toastT;
+function toast(html){const t=$('#toast');t.innerHTML=html;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1600)}
+function curStep(){const m=route().match(/^step-(\d+)$/);return m?+m[1]:null}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-s],[data-user],[data-part],[data-done],[data-labels],[data-chord],[data-shape],[data-strum],[data-arp],[data-grip],[data-scale],[data-box],[data-froot],[data-fq],[data-fview],[data-voice],[data-strumnotes],[data-nmode],[data-quiz],[data-requiz],[data-light],[data-cc],[data-troot],[data-tq],[data-tset],[data-strumtri],[data-broot],[data-bscale],[data-bbox],[data-croot],[data-v],[data-cagedall],[data-watch],[data-open],[data-openbox]');
+  if(!el)return;const d=el.dataset,n=curStep();
+  if(d.s!=null){const s=+d.s,f=+d.f;playMidi(OPENM[s]+f);
+    if(route()=='notes'&&S.notes.quiz){S.notes.shown[s+':'+f]=1;rerender()}
+    else{const mk=el.querySelector('.mk');if(mk){mk.classList.add('flash');setTimeout(()=>mk.classList.remove('flash'),180)}}
+    toast(`<b>${NM[pcOf(s,f)]}</b> · ${SNAME[s]} string, fret ${f}`);return}
+  if(d.user){S.user=d.user;try{localStorage.setItem('rl-user',d.user)}catch(e){};rerender();return}
+  if(d.part){const st=stepState(+d.step);setPart(+d.step,d.part,!st[d.part]);return}
+  if(d.done){const k=+d.done,was=isDone(k);const p=P();p[k]={...(p[k]||{}),d:!was};if(!was){p[k].l=p[k].w=p[k].p=true}save(S.user);
+    if(!was&&k<24){location.hash='#step-'+(k+1);toast(`<b>Step ${k} done.</b> On to step ${k+1}.`)}else rerender();return}
+  if(d.watch){const st=stepState(+d.watch);if(!st.w)setPart(+d.watch,'w',true);return}
+  if(d.labels){S.labels=d.labels;rerender();return}
+  if(d.open){const [ch,set]=d.open.split('|');S.triads={chord:ch.replace(/7$/,'').replace(/m$/,'m'),set,sel:null};return}
+  if(d.openbox){const [r,sc]=d.openbox.split('|');S.boxes={root:r,scale:sc,box:-1};return}
+  if(n){const ts=TS(n);
+    if(d.chord!=null){ts.ci=+d.chord;ts.sel=null;rerender();return}
+    if(d.shape!=null&&route().startsWith('step')){ts.sel=+d.shape;rerender();strum(ts.notes);return}
+    if(d.grip!=null){ts.gi=+d.grip;rerender();(STEPS[n-1].tool.arp?arp:strum)(ts.notes);return}
+    if(d.scale!=null){ts.si=+d.scale;rerender();return}
+    if(d.box!=null){ts.box=+d.box;rerender();return}
+    if(d.strum!=null){(STEPS[n-1].tool.arp?arp:strum)(ts.notes||[]);return}
+    if(d.arp!=null){arp(ts.notes||[]);return}
+  }
+  const F=S.finder;
+  if(d.froot){F.root=d.froot;F.sel=null;rerender();return}
+  if(d.fq){F.q=d.fq;F.sel=null;rerender();return}
+  if(d.fview){F.view=d.fview;F.sel=null;rerender();return}
+  if(d.voice!=null){F.sel=+d.voice;rerender();strum(toNotes(voicings(F.root+QSYM[F.q])[F.sel].frets));return}
+  if(d.shape!=null&&route()=='finder'){F.sel=+d.shape;rerender();const t=triads(F.root+QSYM[F.q],F.view)[F.sel];strum(t.strings.map((s,j)=>[s,t.frets[j]]));return}
+  if(d.strumnotes!=null){const ch=F.root+QSYM[F.q];if(F.view=='full')strum(toNotes(voicings(ch)[F.sel].frets));else{const t=triads(ch,F.view)[F.sel];strum(t.strings.map((s,j)=>[s,t.frets[j]]))}return}
+  const N=S.notes;
+  if(d.nmode){N.mode=d.nmode;if(d.nmode=='nat'&&N.light.length>1)N.light='C';rerender();return}
+  if(d.quiz!=null){N.quiz=!N.quiz;N.shown={};rerender();return}
+  if(d.requiz!=null){N.shown={};rerender();return}
+  if(d.light){N.light=d.light;rerender();return}
+  if(d.cc){const [g,i]=d.cc.split(':').map(Number);strum(toNotes(CHART[g].items[i][3]));return}
+  const T=S.triads;
+  if(d.troot){const c=parseChord(T.chord);T.chord=d.troot+(c.q=='m'?'m':'');T.sel=null;rerender();return}
+  if(d.tq){const c=parseChord(T.chord);T.chord=c.root+(d.tq=='m'?'m':'');T.sel=null;rerender();return}
+  if(d.tset){T.set=d.tset;T.sel=null;rerender();return}
+  if(d.shape!=null&&route()=='triads'){T.sel=+d.shape;rerender();const t=triads(T.chord,T.set)[T.sel];strum(t.strings.map((s,j)=>[s,t.frets[j]]));return}
+  if(d.strumtri!=null){const t=triads(T.chord,T.set)[T.sel];if(t)strum(t.strings.map((s,j)=>[s,t.frets[j]]));return}
+  const B=S.boxes;
+  if(d.broot){B.root=d.broot;rerender();return}
+  if(d.bscale){B.scale=d.bscale;rerender();return}
+  if(d.bbox!=null){B.box=+d.bbox;rerender();return}
+  const C=S.caged;
+  if(d.croot){C.root=d.croot;C.sel=null;rerender();return}
+  if(d.v!=null){C.sel=+d.v;rerender();strum(toNotes(voicings(C.root)[C.sel].frets));return}
+  if(d.cagedall!=null){C.sel=null;rerender();return}
+});
+
+render();
+
+// ---------- shared progress (claude db) ----------
+if(window.claude&&claude.use){
+  claude.use('db').then(db=>{
+    if(!db){setSync('Saved on this device');return}
+    DB=db;setSync('Syncing…');
+    const t=setTimeout(()=>setSync('Saved on this device'),10000);
+    for(const u in USERS){
+      db.doc('progress/'+u).onSnapshot(snap=>{clearTimeout(t);
+        if(snap.exists){const v=snap.data();if(v&&v.steps){S.prog[u]=JSON.parse(JSON.stringify(v.steps));try{localStorage.setItem('rl-prog-'+u,JSON.stringify({steps:S.prog[u]}))}catch(e){}}}
+        setSync('Synced');rerender()},()=>{clearTimeout(t);setSync('Saved on this device')});
+    }
+  }).catch(()=>setSync('Saved on this device'));
+}else setSync('Saved on this device');
+}
+
+</script></body></html>
